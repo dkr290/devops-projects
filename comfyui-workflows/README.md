@@ -17,7 +17,7 @@ Setup notes cover:
 |---|---|---|---|---|
 | [`LTX/LTX-2.5_I2V_DFR_SingleImage_Audio_GGUF.json`](LTX/LTX-2.5_I2V_DFR_SingleImage_Audio_GGUF.json) | **Official LTX-2.5 DFR** (Diffusion Fidelity Rendering) — highest detail/sharpness single-image I2V (or T2V) using detailing keyframes + Pixel-Spatial IC-LoRA | **2-stage DFR ON** (8 + 3 steps) + **optional Stage 3 Temporal ×2** (48 fps, OFF by default) | **1 ON** (`Start image`; or `Switch to T2V` inside subgraph) | Native synchronized audio generated in Stage 1 |
 | [`LTX/LTX-2.5_I2V_PromptRelay_OptionalTwoStage_GGUF.json`](LTX/LTX-2.5_I2V_PromptRelay_OptionalTwoStage_GGUF.json) | **Kijai Prompt Relay (Smart)** — multi-event temporal prompting (`Scene 1:` / `Scene 2:` / `Scene 3:` or `A \| B \| C`) pasted straight from LM Studio for **1 image** or **2–4 images** | **1-stage or 2-stage** (`RUN STAGE 2?` toggle; Prompt Relay on Stage 1) | **1 ON** (`START`); `END`, `MID-A`, `MID-B` bypassed (Ctrl+B to enable) | Optional dialog audio (auto-fitted & locked) |
-| [`LTX/LTX-2.5_I2V_LTXDirector_OptionalTwoStage_GGUF.json`](LTX/LTX-2.5_I2V_LTXDirector_OptionalTwoStage_GGUF.json) | **Visual timeline** with **3, 4, or more images**, different prompts per time segment (Prompt Relay), drag-and-drop audio, and automatic last-frame PNG save | **1-stage or 2-stage** (`RUN STAGE 2?` toggle) | Drag & drop as many as you want | Built into Director (`use_custom_audio`) |
+| [`LTX/LTX-2.5_I2V_LTXDirector_OptionalTwoStage_GGUF.json`](LTX/LTX-2.5_I2V_LTXDirector_OptionalTwoStage_GGUF.json) | **Visual timeline** with **3, 4, or more images**, different prompts per time segment (Prompt Relay), drag-and-drop audio, **2 bypassed optional LoRA slots** (`Ctrl+B`), `1280×704` fast default, and automatic last-frame PNG save | **1-stage or 2-stage** (`RUN STAGE 2?` toggle; `euler` both stages) | Drag & drop as many as you want | Built into Director (`use_custom_audio`) |
 | [`LTX/LTX-2.5_I2V_ThreeKeyframes_ManualContinuation_GGUF.json`](LTX/LTX-2.5_I2V_ThreeKeyframes_ManualContinuation_GGUF.json) | **Ready-to-run 3-image** workflow (`START` + `MIDDLE` + `END`, optional 4th `MID-B`), saves last decoded frame PNG for manual multi-clip continuation | **1-stage or 2-stage** (`RUN STAGE 2?` toggle) | **3 ON** (`START`, `MIDDLE @ 96`, `END @ -1`); `MID-B @ 144` bypassed | Optional full-track audio + `TrimAudioDuration` (`AUDIO START`) |
 | [`LTX/LTX-2.5_I2V_Keyframes_Dialog_OptionalTwoStage_GGUF.json`](LTX/LTX-2.5_I2V_Keyframes_Dialog_OptionalTwoStage_GGUF.json) | Clean general-purpose **1–4 image** keyframe workflow with fast 1-stage draft or 2-stage final toggle | **1-stage or 2-stage** (`RUN STAGE 2?` toggle) | **2 ON** (`START`, `END`); `MID-A` & `MID-B` bypassed | Optional dialog audio (auto-fitted & locked) |
 | [`LTX/LTX-2.5_I2V_Keyframes_Dialog_SingleStage_GGUF.json`](LTX/LTX-2.5_I2V_Keyframes_Dialog_SingleStage_GGUF.json) | Pure **1-stage only** (no spatial upscaler model needed at all), up to 4 images | **1-stage only** | **2 ON** (`START`, `END`); `MID-A` & `MID-B` bypassed | Optional dialog audio (auto-fitted & locked) |
@@ -194,10 +194,14 @@ Every width and height must be **divisible by 32** (and **divisible by 64** in *
 
 | Aspect Ratio | 2-Stage (Stage 1 → Final ×2) | 1-Stage (Direct Final Size) | LTX Director (`custom_width × custom_height`) |
 |---|---|---|---|
-| **1:1 Square** | `512×512` → **`1024×1024`** *(default)* | `512×512` (draft) or `768×768` | `1024×1024` (2-stage) / `768×768` (1-stage) |
-| **16:9 Widescreen** | `768×448` → **`1536×896`** | `768×448` or `832×480` or `960×544` | `1536×896` (2-stage) / `768×448` or `896×512` (1-stage) |
+| **16:9 Fast (Director default)** | `640×352` → **`1280×704`** | `896×512` or `1280×704` | **`1280×704`** *(default — 2-stage runs `640×352` → `1280×704`)* |
+| **16:9 Widescreen HQ** | `768×448` → **`1536×896`** | `768×448` or `832×480` or `960×544` | `1536×896` (2-stage) / `768×448` or `896×512` (1-stage) |
 | **16:9 Full HD** | `960×544` → **`1920×1088`** | Avoid 1-stage @ 1080p on 3090 | `1920×1088` (2-stage ON only) |
-| **9:16 Vertical** | `448×768` → **`896×1536`** | `448×768` or `544×960` | `896×1536` (2-stage) / `448×768` or `512×896` (1-stage) |
+| **1:1 Square** | `512×512` → **`1024×1024`** *(keyframes default)* | `512×512` (draft) or `768×768` | `1024×1024` (2-stage) / `768×768` (1-stage) |
+| **9:16 Vertical** | `448×768` → **`896×1536`** | `448×768` or `544×960` | `704×1280` or `896×1536` (2-stage) / `448×768` or `512×896` (1-stage) |
+
+### LTX Director Guide (Anti-Flash, 1280×704, LoRAs & 30–60 s Movies)
+For the complete LTX Director production handbook — including why **not** to feed 4K stills, the full **anti-flash tuning table** (`epsilon`, keyframe `guide_strength`, Stage 2 denoise/sigmas, `VAEDecodeTiled` `temporal_overlap = 16`, `img_compression`), **2 bypassed LoRA slots vs. IC-LoRAs**, and **sliding-window / 1 s video-overlap tricks for 30 s–60 s+ AI movies** — see **[`LTX/LTX-DIRECTOR-GUIDE.md`](LTX/LTX-DIRECTOR-GUIDE.md)**.
 
 ### Using 1, 2, 3, or More Guiding Images
 * **`LTX-2.5_I2V_DFR_SingleImage_Audio_GGUF.json`:** Single start image + native audio (enter subgraph → `Switch to T2V` for text-only).

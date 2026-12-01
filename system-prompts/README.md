@@ -9,8 +9,10 @@ Standalone prompt-writing assistants adapted from the collections in
 | [FLUX-I2I-prompts/SYSTEM_PROMPT.md](FLUX-I2I-prompts/SYSTEM_PROMPT.md) | **FLUX.2 Image-to-Image & Multi-Ref (I2I)** — editing a source still or merging `image 1` + `image 2` without re-describing the subject from scratch |
 | [Qwen-Image-prompts/SYSTEM_PROMPT.md](Qwen-Image-prompts/SYSTEM_PROMPT.md) | **Qwen-Image (original)** — general Qwen-Image-Edit instructions |
 | [Qwen-Image-I2I-prompts/SYSTEM_PROMPT.md](Qwen-Image-I2I-prompts/SYSTEM_PROMPT.md) | **Qwen-Image-Edit Strict I2I & Multi-Ref** — anchors directly to *"the same person from image 1"* / *"the background from image 2"* (no T2I re-description drift) |
-| [LTX-Prompts/SYSTEM_PROMPT.md](LTX-Prompts/SYSTEM_PROMPT.md) | **LTX-2.5 prose prompts** (I2V, FLF, DFR, MSR and LTX Director) |
-| [LTX-IC-LoRA-Prompts/SYSTEM_PROMPT.md](LTX-IC-LoRA-Prompts/SYSTEM_PROMPT.md) | **LTX-2.5 baked IC-LoRA structured prompts** (`[VISUAL]:` / `[SPEECH]:` / `[SOUNDS]:`, `Unscored`) |
+| [LTX-Prompts/SYSTEM_PROMPT.md](LTX-Prompts/SYSTEM_PROMPT.md) | **LTX-2.5 prose prompts** (single-prompt I2V, FLF, DFR and MSR) |
+| [LTX-IC-LoRA-Prompts/SYSTEM_PROMPT.md](LTX-IC-LoRA-Prompts/SYSTEM_PROMPT.md) | **LTX-2.5 baked IC-LoRA structured prompts** (`[VISUAL]:` / `[SPEECH]:` / `[SOUNDS]:`, `Unscored`) for single-prompt workflows |
+| [LTX-Director-Prompts/SYSTEM_PROMPT.md](LTX-Director-Prompts/SYSTEM_PROMPT.md) | **LTX Director (Normal / Prose Model)** — Prompt Relay **Global Prompt + timed Segment Prompts**, anti-flash handoffs, keyframes & custom/native audio |
+| [LTX-Director-IC-LoRA-Prompts/SYSTEM_PROMPT.md](LTX-Director-IC-LoRA-Prompts/SYSTEM_PROMPT.md) | **LTX Director (Baked IC-LoRA / Speech Model)** — Prompt Relay **Global Prompt + `[VISUAL]:` / `[SPEECH]:` / `[SOUNDS]:` Segment Prompts**, vocal cues (`[laughs]`/`[sighs]`), speech pacing & `Unscored` |
 | [Minimax-H3-prompts/SYSTEM_PROMPT.md](Minimax-H3-prompts/SYSTEM_PROMPT.md) | **MiniMax H3 & Pika H3 Flex** structured Ref2VA, FL2VA and T2VA multimodal prompts |
 
 ## Use in LM Studio
@@ -50,6 +52,13 @@ not install, run or test the target image/video models.
 - **LTX (IC-LoRA tags):** “I2V, 5 seconds. Start frame is a man at a café
   table. He laughs, lifts his coffee cup, and says ‘Alright, let’s make a
   deal.’ Café ambience only, no background music.”
+- **LTX Director (Normal / Prose):** “8 seconds, 3 keyframes (0s standing by
+  window, 4s sitting at desk, 8s pinned end frame smiling at camera), one
+  continuous shot without flashes. Quiet rainy office ambience, no music.”
+- **LTX Director (Baked IC-LoRA / Speech):** “8 seconds, 3 segments on a rainy
+  balcony. Segment 1: she sighs and says ‘I thought tonight would never slow
+  down.’ Segment 2: she laughs and says ‘Come look at this view.’ Segment 3:
+  quiet smile leaning on the railing, no dialogue. Unscored.”
 - **MiniMax / Pika H3 Flex:** “Ref2VA, 5 seconds. Picture 1 is our pilot,
   Picture 2 is a sci-fi corridor. She walks down the corridor toward the camera
   and says ‘We’re clear for launch.’ Keep natural corridor hum, no music.”

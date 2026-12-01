@@ -1,8 +1,8 @@
 {
   "id": "fd2b7439-d234-4c76-ad38-e5c3983b3c4e",
   "revision": 0,
-  "last_node_id": 39,
-  "last_link_id": 70,
+  "last_node_id": 41,
+  "last_link_id": 72,
   "nodes": [
     {
       "id": 1,
@@ -24,7 +24,7 @@
           "name": "MODEL",
           "type": "MODEL",
           "links": [
-            1
+            71
           ]
         }
       ],
@@ -38,18 +38,98 @@
       "title": "LTX-2.5 Distilled GGUF"
     },
     {
+      "id": 40,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        0,
+        120
+      ],
+      "size": [
+        340,
+        90
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 71
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            72
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly",
+        "cnr_id": "comfy-core"
+      },
+      "widgets_values": [
+        "select_lora.safetensors",
+        0.8
+      ],
+      "title": "Optional LoRA 1 (Style / Char / Motion) - Ctrl+B to enable"
+    },
+    {
+      "id": 41,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        0,
+        240
+      ],
+      "size": [
+        340,
+        90
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 72
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly",
+        "cnr_id": "comfy-core"
+      },
+      "widgets_values": [
+        "select_lora.safetensors",
+        0.6
+      ],
+      "title": "Optional LoRA 2 (Detail / Secondary) - Ctrl+B to enable"
+    },
+    {
       "id": 2,
       "type": "CLIPLoader",
       "pos": [
         0,
-        125
+        360
       ],
       "size": [
         340,
         115
       ],
       "flags": {},
-      "order": 1,
+      "order": 3,
       "mode": 0,
       "inputs": [],
       "outputs": [
@@ -77,14 +157,14 @@
       "type": "VAELoader",
       "pos": [
         0,
-        275
+        505
       ],
       "size": [
         340,
         80
       ],
       "flags": {},
-      "order": 2,
+      "order": 4,
       "mode": 0,
       "inputs": [],
       "outputs": [
@@ -113,14 +193,14 @@
       "type": "VAELoader",
       "pos": [
         0,
-        390
+        615
       ],
       "size": [
         340,
         80
       ],
       "flags": {},
-      "order": 3,
+      "order": 5,
       "mode": 0,
       "inputs": [],
       "outputs": [
@@ -147,14 +227,14 @@
       "type": "LatentUpscaleModelLoader",
       "pos": [
         0,
-        505
+        725
       ],
       "size": [
         340,
         90
       ],
       "flags": {},
-      "order": 4,
+      "order": 6,
       "mode": 0,
       "inputs": [],
       "outputs": [
@@ -187,14 +267,14 @@
       "type": "PrimitiveBoolean",
       "pos": [
         0,
-        670
+        925
       ],
       "size": [
         340,
         85
       ],
       "flags": {},
-      "order": 5,
+      "order": 7,
       "mode": 0,
       "inputs": [],
       "outputs": [
@@ -224,14 +304,14 @@
       "type": "ComfyMathExpression",
       "pos": [
         0,
-        790
+        1045
       ],
       "size": [
         340,
         130
       ],
       "flags": {},
-      "order": 6,
+      "order": 8,
       "mode": 0,
       "inputs": [
         {
@@ -281,14 +361,14 @@
       "type": "RandomNoise",
       "pos": [
         0,
-        955
+        1210
       ],
       "size": [
         340,
         95
       ],
       "flags": {},
-      "order": 7,
+      "order": 9,
       "mode": 0,
       "inputs": [],
       "outputs": [
@@ -315,14 +395,14 @@
       "type": "RandomNoise",
       "pos": [
         0,
-        1085
+        1340
       ],
       "size": [
         340,
         95
       ],
       "flags": {},
-      "order": 8,
+      "order": 10,
       "mode": 0,
       "inputs": [],
       "outputs": [
@@ -466,8 +546,8 @@
         "use_custom_motion": true,
         "frame_rate": 24,
         "display_mode": "seconds",
-        "custom_width": 1024,
-        "custom_height": 1024,
+        "custom_width": 1280,
+        "custom_height": 704,
         "resize_method": "maintain aspect ratio",
         "divisible_by": 64,
         "img_compression": 18,
@@ -475,7 +555,7 @@
         "local_prompts": "",
         "segment_lengths": "",
         "timeline_data": "{\"mainTrackEnabled\":true,\"audioTrackEnabled\":true,\"motionTrackEnabled\":true,\"propHeight\":90,\"globalPropHeight\":60,\"showFilenames\":true,\"overrideAudio\":false,\"inpaint_audio\":true,\"global_prompt\":\"\",\"retake_global_prompt\":\"\",\"retakeMode\":false,\"retakeStart\":24,\"retakeLength\":48,\"retakePrompt\":\"\",\"retakeStrength\":1,\"retakeVideo\":null,\"normalStartFrame\":0,\"normalDurationFrames\":192,\"segments\":[],\"motionSegments\":[],\"audioSegments\":[]}",
-        "epsilon": 0.001,
+        "epsilon": 0.4,
         "start_second": 0,
         "end_second": 8,
         "duration_seconds": 8,
@@ -498,15 +578,15 @@
         "{\"mainTrackEnabled\":true,\"audioTrackEnabled\":true,\"motionTrackEnabled\":true,\"propHeight\":90,\"globalPropHeight\":60,\"showFilenames\":true,\"overrideAudio\":false,\"inpaint_audio\":true,\"global_prompt\":\"\",\"retake_global_prompt\":\"\",\"retakeMode\":false,\"retakeStart\":24,\"retakeLength\":48,\"retakePrompt\":\"\",\"retakeStrength\":1,\"retakeVideo\":null,\"normalStartFrame\":0,\"normalDurationFrames\":192,\"segments\":[],\"motionSegments\":[],\"audioSegments\":[]}",
         "",
         "",
-        0.001,
+        0.4,
         "",
         false,
         true,
         true,
         24,
         "seconds",
-        1024,
-        1024,
+        1280,
+        704,
         "maintain aspect ratio",
         64,
         18,
@@ -849,9 +929,9 @@
         "cnr_id": "comfy-core"
       },
       "widgets_values": [
-        "euler_ancestral"
+        "euler"
       ],
-      "title": "Stage 1 sampler"
+      "title": "Stage 1 sampler (euler = cleanest transitions)"
     },
     {
       "id": 17,
@@ -1686,9 +1766,9 @@
         512,
         64,
         64,
-        8
+        16
       ],
-      "title": "VAE Decode (Tiled) - lower tile_size if OOM"
+      "title": "VAE Decode (Tiled) - temporal_overlap=16 reduces tile seams"
     },
     {
       "id": 33,
@@ -1909,10 +1989,10 @@
       ],
       "size": [
         560,
-        1180
+        1460
       ],
       "flags": {},
-      "order": 37,
+      "order": 39,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -1920,9 +2000,9 @@
         "Node name for S&R": "MarkdownNote"
       },
       "widgets_values": [
-        "## LTX-2.5 + LTX Director (GGUF, 1-Stage or 2-Stage) - RTX 3090\n\n### Required custom nodes\n- `ComfyUI-GGUF` (`city96/ComfyUI-GGUF`)\n- `WhatDreamsCost-ComfyUI` (`WhatDreamsCost/WhatDreamsCost-ComfyUI`, latest v2.0+ with LTX Director)\n- Up-to-date ComfyUI + `ComfyUI-LTXVideo`\n\n### How to use 3+ guiding images in LTX Director\n1. Drag & drop **3 or more images** directly onto the **LTX Director** timeline track.\n2. Position each image where you want it to appear (e.g. Start at 0s, Middle at 4s, End at 8s).\n   Right-click the final image block -> **Pin as End Frame** so it lands on the exact last frame.\n3. Write a **global prompt** (scene/characters/lighting) and a **per-segment prompt** for each block (Prompt Relay automatically scopes each prompt to its time range).\n4. **Audio**: leave `use_custom_audio` OFF to let LTX-2.5 generate synchronized audio/dialogue, OR drag a voice/music clip onto the audio track and turn `use_custom_audio` ON (`inpaint_audio` fills empty gaps).\n\n### 1-Stage vs 2-Stage (`RUN STAGE 2?` toggle)\n- **ON (default, 2-stage):** Stage 1 automatically runs at **0.5x** (`512x512` for a `1024x1024` target), then Stage 2 runs the learned 2x latent upscaler + 3 refinement steps back to full target size.\n- **OFF (1-stage):** Stage 1 automatically switches to **1.0x** and skips Stage 2 completely. Lower `custom_width`/`custom_height` inside Director (e.g. `768x768` or `768x448`) for fast 1-stage runs on 24 GB VRAM.\n- Keep `divisible_by = 64` in Director so both 1x and 0.5x sizes are divisible by 32.\n- Keep `ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors` installed & selected even when Stage 2 is OFF (ComfyUI validates connected loaders).\n\n### Continuing into a longer scene\n- Every run also saves the **last decoded frame PNG** (`video/LTX25_Director_last_frame_*`). Drop it at 0s of a new Director timeline to continue the next clip.\n"
+        "## LTX-2.5 + LTX Director (GGUF, 1-Stage or 2-Stage) - RTX 3090\n\n### Required custom nodes (keep updated!)\n- `ComfyUI-GGUF` (`city96/ComfyUI-GGUF`)\n- `WhatDreamsCost-ComfyUI` (**v2.0.4+** — adds model caching, faster single-segment runs & SageAttention masking fixes)\n- Latest ComfyUI + `ComfyUI-LTXVideo`\n\n### Optional LoRAs (2 bypassed slots in Group 1)\n- **Standard Style / Character / Motion LoRAs:** Click `Optional LoRA 1` or `2` -> press **`Ctrl+B`** to un-bypass -> select your LoRA & strength (`0.5–1.0`). Wired before `LTXDirector` so both Stage 1 & Stage 2 inherit it cleanly.\n- **IC-LoRAs (Ingredients / Control LoRAs):** Do **NOT** put IC-LoRAs in Group 1 — select them in **`ic_lora_name`** on both `LTXDirectorGuide` nodes (Stage 1 & Stage 2) and drop reference images/videos on the IC-LoRA track.\n\n### Anti-Flash & Transition Tuning Checklist\nIf you see flashes, snaps, or color/exposure jumps between segments, tweak in this order:\n1. **`epsilon` (inside LTX Director):**\n   - **`0.35–0.6`** (`0.4` default here) = smooth, gradual transitions for continuous scenes.\n   - **`0.001`** = razor-sharp Prompt Relay boundary (only use for intentional hard cuts).\n2. **Keyframe `guide_strength` (per image on timeline):**\n   - Keep Start at **`0.85–1.0`**, lower Middle/End keyframes to **`0.6–0.8`** so LTX eases into them instead of snapping.\n   - Keep at least **1.5–2.5 s** (`36–60` frames) between keyframes and right-click the final image -> **Pin as End Frame**.\n3. **Samplers (`KSamplerSelect`):**\n   - **`euler`** in both Stage 1 & Stage 2 (deterministic, least flicker). Avoid `euler_ancestral` for multi-segment timelines.\n4. **Stage 2 Refine Denoise / Sigmas (`ManualSigmas` node 26):**\n   - Default LTX-2.5 3-step: `0.909375, 0.725, 0.421875, 0.0` (high detail).\n   - If Stage 2 causes a flash/color shift on a clean Stage 1, test a gentler refine: `0.725, 0.421875, 0.2, 0.0` (or `0.55, 0.35, 0.15, 0.0`), OR test `RUN STAGE 2? = OFF` to isolate whether the flash starts in Stage 1 or Stage 2.\n   - Stage 1 always runs full denoise (`1.0` → `0.0`).\n5. **`VAEDecodeTiled` temporal seam (`temporal_overlap`):**\n   - Default here is **`temporal_size = 64, temporal_overlap = 16`** (raised from `8` to prevent seams around frame 64/128). Try `temporal_size = 96, temporal_overlap = 16` if you still see a mid-clip flash, or lower `tile_size` (`512` → `384` → `256`) if OOM.\n6. **`img_compression` (inside Director):**\n   - Keep **`18–25`** (prevents crisp AI stills from popping brighter on anchor frames; avoid `0`).\n7. **Input image size (DO NOT feed 4K stills!):**\n   - LTX Director immediately downscales inputs to `custom_width × custom_height` using non-antialiased bilinear. Feed **`1280×704`** (exact 1:1, skips resize) or **`1344×768`**, and upscale the finished video afterward.\n"
       ],
-      "title": "READ ME - LTX-2.5 Director Workflow",
+      "title": "READ ME - LTX-2.5 Director + Anti-Flash Tuning",
       "color": "#432",
       "bgcolor": "#653"
     },
@@ -1935,19 +2015,19 @@
       ],
       "size": [
         560,
-        1180
+        1460
       ],
       "flags": {},
-      "order": 38,
+      "order": 40,
       "mode": 0,
       "inputs": [],
       "outputs": [],
-      "title": "HOW TO: Length, Resolution & 3+ Images",
+      "title": "HOW TO: Length, Resolution, LoRAs & 3+ Images",
       "properties": {
         "Node name for S&R": "MarkdownNote"
       },
       "widgets_values": [
-        "## QUICK GUIDE: Length, Resolution & 3+ Images (LTX Director)\n\n### 1. How to change LENGTH (duration)\n- Inside the **LTX Director** node (Group 3):\n  - Set **`duration_seconds`** (e.g. `5`, `8`, `10`) or drag the timeline end handle.\n  - Keep **`frame_rate = 24`**. Director auto-snaps frames to **`8n + 1`** (`5s=121`, `8s=193`, `10s=241`).\n\n### 2. How to change RESOLUTION\n- Inside the **LTX Director** node:\n  - Set **`custom_width`** and **`custom_height`** to your **FINAL target size** (or `0` and `0` to match your first image).\n  - Keep **`divisible_by = 64`** (so both 1\u00d7 and 0.5\u00d7 stay divisible by 32).\n  - **`RUN STAGE 2? = ON`** -> Stage 1 auto-scales to **0.5\u00d7**, Stage 2 refines \u00d72 back to full target size!\n  - **`RUN STAGE 2? = OFF`** -> Stage 1 auto-scales to **1.0\u00d7** (1-stage) and skips Stage 2!\n\n| Aspect | 2-Stage ON (set in Director) | 1-Stage OFF (set in Director) |\n|---|---|---|\n| 1:1 Square | `1024\u00d71024` (S1 runs `512\u00d7512`) | `768\u00d7768` or `512\u00d7512` |\n| 16:9 Wide | `1536\u00d7896` (S1 runs `768\u00d7448`) | `768\u00d7448` or `896\u00d7512` |\n| 16:9 1080p | `1920\u00d71088` (S1 runs `960\u00d7544`) | use 2-Stage ON on 3090 |\n| 9:16 Vertical | `896\u00d71536` (S1 runs `448\u00d7768`) | `448\u00d7768` or `512\u00d7896` |\n\n### 3. How to use 3, 4, or more guiding images\n1. **Drag & drop** your images directly onto the Director timeline track.\n2. Slide each image to its timestamp (e.g. Start `0s`, Mid `4s`, End `8s`).\n3. Right-click the final image block -> **Pin as End Frame** (locks to exact last frame).\n4. Write a **Global Prompt** (characters/style/lighting) + a **Segment Prompt** per block (Prompt Relay scopes each prompt to its time slice).\n\n### 4. Audio & Multi-Clip Continuation\n- **Model-generated audio (default):** leave `use_custom_audio = false`.\n- **Custom voice/music:** drag audio onto the audio track, turn `use_custom_audio = true` (`inpaint_audio = true` fills empty gaps).\n- **Next clip:** every run saves `video/LTX25_Director_last_frame_*.png` \u2014 drag it to `0s` of a new run to continue.\n\n### 5. If Out of Memory (3090 24 GB)\n1. Lower `VAEDecodeTiled` `tile_size`: `512` -> `384` -> `256`.\n2. In both `LTXDirectorGuide` nodes, toggle `use_tiled_encode = true`.\n3. Reduce `custom_width`/`custom_height` or `duration_seconds`.\n"
+        "## QUICK GUIDE: Length, Resolution, LoRAs & 3+ Images\n\n### 1. Length (Duration)\n- Inside **LTX Director** (Group 3):\n  - Set **`duration_seconds`** (e.g. `5`, `8`, `10`) or drag the timeline end handle.\n  - Keep **`frame_rate = 24`**. Director auto-snaps frames to **`8n + 1`** (`5s=121`, `8s=193`, `10s=241`).\n\n### 2. Resolution (`1280×704` fast default)\n- Inside **LTX Director**: set **`custom_width`** / **`custom_height`** to your **FINAL target size**, keep **`divisible_by = 64`**.\n- **`RUN STAGE 2? = ON`** -> Stage 1 auto-runs at **0.5×**, Stage 2 refines **×2** back to full size.\n- **`RUN STAGE 2? = OFF`** -> Stage 1 runs at **1.0×** (1-stage) and skips Stage 2.\n\n| Aspect | 2-Stage ON (set in Director) | 1-Stage OFF (set in Director) |\n|---|---|---|\n| **16:9 Fast (default)** | **`1280×704`** (S1 runs `640×352`) | `1280×704` (draft) or `896×512` |\n| 16:9 Wide HQ | `1536×896` (S1 runs `768×448`) | `768×448` or `896×512` |\n| 16:9 1080p | `1920×1088` (S1 runs `960×544`) | use 2-Stage ON on 3090 |\n| 1:1 Square | `1024×1024` (S1 runs `512×512`) | `768×768` or `512×512` |\n| 9:16 Vertical | `704×1280` / `896×1536` | `448×768` or `512×896` |\n\n### 3. Using 3, 4, or more guiding images\n1. Prep images at **`1280×704`** (exact) or **`1344×768`** — never feed 4K images.\n2. **Drag & drop** onto the Director timeline track and space them **≥ 1.5–2.5 s** apart.\n3. Right-click the final image block -> **Pin as End Frame**.\n4. Lower Middle/End block strengths to **`0.6–0.8`** for smooth motion; keep Start at **`0.85–1.0`**.\n5. Write a **Global Prompt** (persistent character/style/lighting) + **Segment Prompts** (timed actions/dialogue only).\n   - Use `system-prompts/LTX-Director-Prompts/` (prose) or `LTX-Director-IC-LoRA-Prompts/` (`[VISUAL]/[SPEECH]/[SOUNDS]`).\n\n### 4. Audio & Multi-Clip Continuation\n- **Generated audio (default):** leave `use_custom_audio = false`.\n- **Custom voice/music:** drag audio onto the audio track, turn `use_custom_audio = true` (`inpaint_audio = true` fills empty gaps; `false` locks the full track).\n- **Next clip:** every run saves `video/LTX25_Director_last_frame_*.png` — drag it to `0s` of a new timeline to continue.\n\n### 5. Optional LoRAs\n- **Standard LoRAs:** Press **`Ctrl+B`** on `Optional LoRA 1` / `2` in Group 1 and pick your `.safetensors` file.\n- **IC-LoRAs (Ingredients / Control):** Set `ic_lora_name` on both `LTXDirectorGuide` nodes instead.\n\n### 6. If Out of Memory (RTX 3090 24 GB)\n1. Lower `VAEDecodeTiled` `tile_size`: `512` -> `384` -> `256` (keep `temporal_overlap = 16`).\n2. In both `LTXDirectorGuide` nodes, set `use_tiled_encode = true`.\n3. Keep `1280×704` or shorten `duration_seconds` (`10s` -> `8s` -> `5s`).\n"
       ],
       "color": "#233",
       "bgcolor": "#355"
@@ -1956,7 +2036,7 @@
   "links": [
     [
       1,
-      1,
+      41,
       0,
       10,
       0,
@@ -2513,17 +2593,33 @@
       37,
       0,
       "IMAGE"
+    ],
+    [
+      71,
+      1,
+      0,
+      40,
+      0,
+      "MODEL"
+    ],
+    [
+      72,
+      40,
+      0,
+      41,
+      0,
+      "MODEL"
     ]
   ],
   "groups": [
     {
       "id": 1,
-      "title": "1. Models (LTX-2.5 GGUF on 3090)",
+      "title": "1. Models & Optional LoRAs (LTX-2.5 GGUF on 3090)",
       "bounding": [
         -20,
         -60,
         380,
-        680
+        915
       ],
       "color": "#3f789e",
       "flags": {}
@@ -2533,7 +2629,7 @@
       "title": "2. Mode (1-Stage / 2-Stage) & Seeds",
       "bounding": [
         -20,
-        620,
+        875,
         380,
         585
       ],
