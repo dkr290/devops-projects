@@ -34,6 +34,7 @@ Do **not** upscale images to 4K before dropping them into LTX Director for `1280
   - **`1280×704` exact** *(skips Director's resize completely — fastest and sharpest)*, or
   - **`1344×768`** *(native ~1 MP FLUX.2 / Qwen-Image-Edit still)*.
 - If you already have 4K stills you love, run them through [`../Image/Image_Downscale_Prep_For_FluxQwen.json`](../Image/Image_Downscale_Prep_For_FluxQwen.json) (`USE EXACT WIDTH/HEIGHT? = ON` → `1280×704`, `area` resampling) first, render fast at `1280×704`, and upscale the finished video afterward.
+- For all aspect ratios (`16:9`, `9:16`, `4:5`, `1:1`, `21:9`) and why never to mix `1024×1024` stills with `16:9` video, see [`../RESOLUTIONS-CHEATSHEET.md`](../RESOLUTIONS-CHEATSHEET.md).
 
 ---
 
@@ -43,13 +44,17 @@ LTX-2.5 requires **`8n + 1`** frames at **24 fps** and dimensions divisible by *
 
 ### Resolution Presets (`custom_width × custom_height` inside LTX Director)
 
-| Preset | 2-Stage ON (Stage 1 → Final) | 1-Stage OFF (Fast Draft) | Notes |
-|---|---|---|---|
-| **16:9 Fast (Default)** | `640×352` → **`1280×704`** | `896×512` or `1280×704` | **Best speed/quality balance** for AI movies; upscale to 4K later |
-| **16:9 Wide HQ** | `768×448` → **`1536×896`** | `768×448` or `896×512` | Sharper direct renders on 3090 |
-| **16:9 Full HD** | `960×544` → **`1920×1088`** | Avoid 1-stage @ 1080p | Slower; best for 5–8 s hero shots |
-| **9:16 Vertical** | `352×640` → **`704×1280`** *(or `896×1536`)* | `448×768` or `512×896` | Shorts / Reels |
-| **1:1 Square** | `512×512` → **`1024×1024`** | `512×512` or `768×768` | Classic square |
+> Always enter the **FINAL target size** in `custom_width` / `custom_height` inside **LTX Director** (keep `divisible_by = 64`). Everything else scales automatically when you flip `RUN STAGE 2?`.
+
+| Preset | Input Image Size (PNG) | Type in Director (`custom_width × custom_height`) | 2-Stage ON (Auto Stage 1 → Final) | 1-Stage OFF (Fast Draft — type this in Director) | Notes |
+|---|---|---|---|---|---|
+| **16:9 Fast (Default)** | **`1280×704`** *(or `1344×768`)* | **`1280×704`** | `640×352` → **`1280×704`** | `896×512` or `1280×704` | **Best speed/quality balance** for AI movies; upscale to 4K later |
+| **16:9 Wide HQ** | `1344×768` | **`1536×896`** | `768×448` → **`1536×896`** | `768×448` or `896×512` | Sharper direct renders on 3090 |
+| **16:9 Full HD** | `1344×768` *(or `1920×1088`)* | **`1920×1088`** | `960×544` → **`1920×1088`** | Avoid 1-stage @ 1080p | Slower; best for 5–8 s hero shots |
+| **9:16 Vertical (Fast)** | **`704×1280`** *(or `768×1344`)* | **`704×1280`** | `352×640` → **`704×1280`** | `448×768` or `512×896` | Fast Shorts / Reels |
+| **9:16 Vertical (HQ)** | `768×1344` | **`896×1536`** | `448×768` → **`896×1536`** | `448×768` or `512×896` | Sharper direct vertical renders |
+| **1:1 Square** | **`1024×1024`** | **`1024×1024`** | `512×512` → **`1024×1024`** | `512×512` or `768×768` | Classic square |
+| **21:9 CinemaScope** | **`1536×640`** | **`1536×640`** | `768×320` → **`1536×640`** | `1024×448` | Cinematic ultrawide (~2.4:1) |
 
 ### Single-Pass Duration Limits (`Q6_K` @ `1280×704` 2-Stage)
 

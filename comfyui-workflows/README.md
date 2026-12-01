@@ -65,7 +65,9 @@ Setup notes cover:
 
 ## 2. Image Prep & Dimensions Best Practices (FLUX.2 / Qwen → Video I2V)
 
-When building scenes from multiple images (e.g., generating a **9:16 full-body character** + a **16:9 background**, merging them in **FLUX.2** or **Qwen-Image-Edit**, and animating the final still in **LTX-2.5 / Pika H3 Flex / Wan / Hunyuan**), **never upscale intermediate images**.
+> **Full Resolution Matrix (16:9, 9:16, 4:5, 1:1, 21:9 across FLUX, Qwen, LTX, Pika/MiniMax, Wan & Hunyuan):** See **[`RESOLUTIONS-CHEATSHEET.md`](RESOLUTIONS-CHEATSHEET.md)**.
+
+When building scenes from multiple images (e.g., generating a **9:16 full-body character** + a **16:9 background**, merging them in **FLUX.2** or **Qwen-Image-Edit**, and animating the final still in **LTX-2.5 / Pika H3 Flex / Wan / Hunyuan**), **never upscale intermediate images** and **never feed a `1024×1024` square still into a `16:9` video workflow**.
 
 ### Why upscaled inputs make multi-image merging very slow
 In **FLUX.2** and **Qwen-Image-Edit**, every input reference image is encoded into visual tokens. Feeding upscaled 2K–4K character/background images multiplies the token count and attention compute dramatically (`O(n²)`) — making generation several times slower with **no real quality gain**, because both models' native sweet spot is **~1 MP** (`~1024×1024` pixel area).
