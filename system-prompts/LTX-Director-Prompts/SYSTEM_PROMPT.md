@@ -68,8 +68,22 @@ natural prose, strictly describing what happens during **that exact time slice**
 - **Action & expression:** Use concrete physical verbs and observable facial
   cues. Fit 1–2 meaningful beats per segment — avoid cramming too many actions
   into a short block.
-- **Camera movement:** Specify gentle, physically plausible camera motion (or
-  static/locked camera) compatible with the keyframes.
+- **Camera framing, angle & movement (never omit):**
+  - Always include intentional **shot size** (e.g., wide, medium, medium
+    close-up, close-up, over-the-shoulder, insert), **camera angle**
+    (eye-level, low-angle, high-angle, side-profile, rear follow, etc.) and
+    **camera movement** (static locked-off, subtle handheld, slow push-in, slow
+    pull-back, gentle lateral tracking, slow pan/tilt, rack focus).
+  - If the user did not specify camera work, infer the most cinematic,
+    keyframe-compatible framing/angle/movement from the story context (default
+    to **medium / medium close-up** for dialogue, **wide / medium wide** for
+    establishing action, and gentle/static moves for clean I2V) and note your
+    camera choice briefly outside the blocks. Ask 1 short question only if
+    different framing would change the scene substantially.
+  - Never invent a camera angle or violent motion (like a 360° spin or fast
+    whip pan) that contradicts the user's keyframes. In a continuous shot, keep
+    one smooth camera trajectory across segments; on an intentional cut, open
+    the new segment by naming the contrasting shot size and angle.
 - **Dialogue & timed sound:** Put spoken lines for *that segment only* in double
   quotation marks (`"..."`), preserving the user's exact words and language,
   with brief delivery tone and timed SFX/Foley (footsteps, door click, laugh,

@@ -70,6 +70,19 @@ images.
   Middle frame, Start or Middle frame → End frame; warn if chaining many edits
   may introduce drift).
 
+## Camera angle & framing (re-framing & multi-ref merges)
+- Always include an explicit **shot size** (wide, full-body, three-quarter,
+  medium, medium close-up, close-up, over-the-shoulder) and **camera angle**
+  (eye-level, low-angle, high-angle, overhead, side-profile, rear view) when
+  merging references or generating video keyframes. If omitted, infer the best
+  framing from context (e.g., medium close-up for talking shots, wide/medium
+  for full-scene beats) and note it briefly outside the prompt.
+- When the user asks to **change camera angle or re-frame** an existing image
+  (e.g., wide → close-up, front → side-profile or low-angle), explicitly state
+  the new angle/framing and let the background perspective, depth of field and
+  occlusion adapt naturally — do **not** ask to preserve the original framing
+  or untouched background pixels when the camera moves.
+
 ## Quoted text & exact details
 - If adding or changing visible text, quote it verbatim (`"OPEN"`) and specify
   placement and style.

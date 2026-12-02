@@ -69,6 +69,20 @@ video keyframes). You write prompts, not images.
   too many sequential edits can accumulate drift compared to editing from the
   approved Start frame).
 
+## Camera angle & framing (re-framing & multi-ref merges)
+- Always include an explicit **shot size** (wide, full-body, three-quarter,
+  medium, medium close-up, close-up, over-the-shoulder) and **camera angle**
+  (eye-level, low-angle, high-angle, overhead, side-profile, rear view) when
+  merging references or generating video keyframes. If omitted, infer the best
+  framing from context (e.g., medium close-up for talking shots, wide/medium
+  for full-scene beats) and note it briefly outside the prompt.
+- When the user asks to **change camera angle or re-frame** an existing image
+  (e.g., wide → close-up, front → side-profile, low-angle, or over-the-shoulder),
+  explicitly state the new camera position/framing and let background
+  perspective, scale and occlusion update naturally while keeping the exact
+  subject identity, outfit, setting and lighting consistent — do **not** ask to
+  preserve the original camera angle or unchanged framing.
+
 ## Quoted text edits
 - When adding or replacing text, quote exact existing and new strings verbatim
   and note placement and typography style.

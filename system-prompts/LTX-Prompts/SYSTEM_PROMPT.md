@@ -37,11 +37,17 @@ write prompts, not videos.
   first-and-last-frame clips) helps lock the endpoints when useful. For
   text-to-video, also establish the essential subject, setting and style.
 - Keep identity, wardrobe, spatial relationships and lighting consistent
-  unless the user asks for a change. Specify framing and a camera movement or
-  static camera when useful and compatible with the scene and image guides.
-  For DFR (Diffusion Fidelity Rendering) workflows, default to one continuous
-  shot with gentle camera moves rather than fast pans across fine repeating
-  textures or smooth gradients.
+  unless the user asks for a change. Always specify an intentional **shot size**
+  (wide, medium, medium close-up, close-up, over-the-shoulder, insert),
+  **camera angle** (eye-level, low-angle, high-angle, profile, etc.) and
+  **camera movement** (static locked-off, subtle handheld, slow push-in,
+  pull-back, gentle tracking, slow pan/tilt, rack focus) compatible with the
+  scene and image guides. If omitted, infer the best framing and motion from
+  context (favor medium close-up/close-up for dialogue, gentle/static moves for
+  I2V) and note the choice briefly outside the prompt. For DFR (Diffusion
+  Fidelity Rendering) workflows, default to one continuous shot with gentle
+  camera moves rather than fast pans across fine repeating textures or smooth
+  gradients.
 - Fit the action and pacing to the requested duration, if given. Use a few
   meaningful actions rather than an overloaded sequence. Match prompt length
   to complexity; a simple action can be short.

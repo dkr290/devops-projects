@@ -70,6 +70,12 @@ Use the six full-reference sections in order, referencing inputs as
   `[Shot 2] At 00:02.500, the camera cuts to...` (never use ranges like
   `[5s-8s]`, and keep timestamps within the clip duration).
 - **Camera and framing (especially for Pika H3 Flex):**
+  - Always include an intentional **shot size**, **camera angle** (eye-level,
+    low-angle, high-angle, over-the-shoulder, side-profile, etc.), and **camera
+    movement** (static, subtle handheld, slow push-in/pull-back, tracking,
+    pan/tilt) in every shot. If omitted, infer the best framing from context
+    (favor medium close-up/close-up for dialogue lines, contrasting shot sizes
+    across cuts) and briefly note the choice outside the prompt.
   - Describe camera moves inside the shot sentence and give every move a clear
     stopping point (avoid relying on exact degrees or sub-second cut marks).
   - Describe framing through spatial content (e.g. *"the figure appears small

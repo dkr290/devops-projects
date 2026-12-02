@@ -155,5 +155,7 @@ Use one of the two dedicated system prompts in `system-prompts/` to generate cop
 | **Standard LTX-2.5 / LTX-2.3** | [`../../system-prompts/LTX-Director-Prompts/SYSTEM_PROMPT.md`](../../system-prompts/LTX-Director-Prompts/SYSTEM_PROMPT.md) | Natural prose Global + Segment Prompts + Director Settings |
 | **Baked IC-LoRA LTX-2.5** *(e.g. `ltx25_uncensored_v1.1` with speech/sound tags)* | [`../../system-prompts/LTX-Director-IC-LoRA-Prompts/SYSTEM_PROMPT.md`](../../system-prompts/LTX-Director-IC-LoRA-Prompts/SYSTEM_PROMPT.md) | Structured `[VISUAL]:` / `[SPEECH]:` / `[SOUNDS]:` + `[laughs]`/`[sighs]` + `Unscored` |
 
+> **Camera Angles & Movements Reference:** See [`../../system-prompts/CAMERA-GUIDE.md`](../../system-prompts/CAMERA-GUIDE.md) for all shot sizes, camera angles, LTX-safe movements, lenses, and multi-segment continuity combos.
+
 **Example request for planning a 30 s multi-clip movie in LM Studio:**
 > *"Plan a 30-second video split into three 10-second LTX Director clips (continuous lighting and color grade across all three clips) using 4 keyframes: Img 1 entering the rain-lit alley, Img 2 stopping under a neon sign, Img 3 turning toward a doorway, Img 4 stepping inside. Give me one shared Global Prompt plus Segment Prompts for Clip 1 (0–10s), Clip 2 (10–20s), and Clip 3 (20–30s). Unscored, natural rain ambience."*

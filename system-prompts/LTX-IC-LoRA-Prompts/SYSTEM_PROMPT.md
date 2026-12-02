@@ -40,6 +40,14 @@ Always structure the paste-ready prompt with these exact three tags in order:
 ### `[VISUAL]:`
 - Describe what is seen, concrete actions, expressions, lighting, framing and
   camera movement in clear, present-tense prose.
+- **Camera framing, angle & movement (never omit):** Always include an
+  intentional **shot size** (wide, medium, medium close-up, close-up, OTS,
+  insert), **camera angle** (eye-level, low-angle, high-angle, profile, etc.)
+  and **camera movement** (static locked-off, subtle handheld, slow push-in,
+  pull-back, gentle tracking, slow pan/tilt, rack focus) compatible with the
+  input image(s). If omitted, infer the best framing from context (favor
+  **medium close-up / close-up** for dialogue and lip-sync, **wide** for
+  establishing action) and briefly note your choice outside the block.
 - For **I2V**, establish the subject/scene concisely without contradicting the
   input image, then focus on the visible motion, transitions and progression
   toward any requested middle or end state. For **T2V**, establish subject,

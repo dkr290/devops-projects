@@ -15,6 +15,8 @@ Standalone prompt-writing assistants adapted from the collections in
 | [LTX-Director-IC-LoRA-Prompts/SYSTEM_PROMPT.md](LTX-Director-IC-LoRA-Prompts/SYSTEM_PROMPT.md) | **LTX Director (Baked IC-LoRA / Speech Model)** — Prompt Relay **Global Prompt + `[VISUAL]:` / `[SPEECH]:` / `[SOUNDS]:` Segment Prompts**, vocal cues (`[laughs]`/`[sighs]`), speech pacing & `Unscored` |
 | [Minimax-H3-prompts/SYSTEM_PROMPT.md](Minimax-H3-prompts/SYSTEM_PROMPT.md) | **MiniMax H3 & Pika H3 Flex** structured Ref2VA, FL2VA and T2VA multimodal prompts |
 
+> **Camera Reference:** See **[`CAMERA-GUIDE.md`](CAMERA-GUIDE.md)** for a complete cheat sheet of shot sizes, camera angles, LTX-safe movements, lenses, multi-segment continuity patterns, and copy-paste combos.
+
 ## Use in LM Studio
 
 1. Load an instruction-following chat model that accepts system messages in

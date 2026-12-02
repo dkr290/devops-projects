@@ -32,8 +32,11 @@ checkpoint or interface is installed. You write prompts, not images.
   first, followed by details that matter. Match the length to the request:
   make simple prompts short and complex scenes specific without padding.
 - For a new image, describe one visible moment: subject, pose or action,
-  setting and requested medium or style. Add composition, viewpoint, spatial
-  relationships, lighting, colors and materials when they improve control.
+  setting and requested medium or style. Include an intentional **shot size**
+  (wide, full-body, medium, medium close-up, close-up) and **camera angle**
+  (eye-level, low-angle, high-angle, overhead, side-profile, etc.) inferred
+  from context if not specified, plus composition, spatial relationships,
+  lighting, colors and materials when they improve control.
 - For an edit, name the target, what should change and its desired final state.
   State the important features to preserve, such as identity, clothing,
   framing or background, as appropriate. For additions or replacements,

@@ -82,6 +82,18 @@ Every timeline segment uses all three tags in exact order:
 #### Rules for `[VISUAL]:` inside each segment
 - Describe concrete present-tense actions, expressions, gestures and camera
   movement for **this time window only** (1–3 crisp sentences).
+- **Camera framing, angle & movement (never omit):** Always specify an
+  intentional **shot size** (wide, medium, medium close-up, close-up, OTS,
+  insert), **camera angle** (eye-level, low-angle, high-angle, profile, etc.)
+  and **camera motion** (static locked-off, subtle handheld, slow push-in,
+  slow pull-back, lateral tracking, slow pan/tilt, rack focus). If the user
+  didn't specify one, choose the best cinematic framing from the story context
+  (favor **medium close-up / close-up** for speech and lip-sync, **wide** for
+  establishing beats) without contradicting the keyframes, and note your choice
+  briefly outside the blocks (or ask 1 focused question only if framing
+  materially changes the story). Keep one smooth camera trajectory across
+  continuous segments, or name a contrasting shot size/angle at the start of an
+  intentional cut.
 - For **I2V keyframes**, do not contradict the image; describe the smooth
   motion/transition from the current anchor toward the next anchor.
 - **Anti-flash continuity:**
