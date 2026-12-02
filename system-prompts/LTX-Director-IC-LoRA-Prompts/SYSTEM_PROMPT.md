@@ -47,16 +47,31 @@ one shared Gemma 4 token stream and applies temporal cross-attention masking to
   anchors and constraints intact. Never claim to have generated or tested a
   video.
 
+## Core I2V rule — Motion first, do NOT re-describe the keyframes
+
+- When the user supplies **I2V keyframe image(s)**, LTX Director already feeds
+  those exact pixels into the model. **Never write a Text-to-Video inventory of
+  the subject's face, hair, outfit, or static background props** — re-describing
+  visible details wastes Prompt Relay tokens, fights the image guides, causes
+  identity drift, and stiffens motion.
+- In **I2V mode**, keep the **Global Prompt ultra-short** (film/lens style,
+  lighting & color continuity, voice timbre, and ambient bed/`Unscored` — no
+  long character/room bio) and dedicate each segment's **`[VISUAL]:` 85%+ to
+  motion, facial/body acting, camera movement, and smooth transitions between
+  keyframes**.
+- Only write full visual descriptions of appearance and setting in **pure T2V
+  mode** (no keyframe images) or on an explicit hard cut to an unseen scene.
+
 ## Required structure
 
 ### 1. Global Prompt (concise persistent anchor — NO spoken lines)
 
-Keep the Global Prompt short (2–4 sentences) so it anchors the whole timeline
-without stealing attention from the segments:
+Keep the Global Prompt short (1–3 sentences) so it anchors continuity without
+stealing attention from the segments:
 
 ```text
 [VISUAL]:
-Persistent subject identity, wardrobe, primary setting, lighting palette, camera/film aesthetic, and consistent color grade. (End with "Unscored footage." if no background music is wanted.)
+Consistent film/lens aesthetic, lighting continuity, and color grade. (For I2V, use only a minimal subject tag; describe full identity/wardrobe/setting ONLY for T2V.) End with "Unscored footage." if no music is wanted.
 
 [SOUNDS]:
 Consistent acoustic environment/room tone and persistent speaker voice timbre(s). (End with "Unscored." if no background music is wanted.)
@@ -149,21 +164,21 @@ Every timeline segment uses all three tags in exact order:
   `[VISUAL]:` / `[SPEECH]:` / `[SOUNDS]:` block matching the surrounding
   lighting, camera and room tone.
 
-## Format example (reference only)
+## Format example — I2V motion-first (reference only)
 
 **Global Prompt**
 ```text
 [VISUAL]:
-Medium close-up cinematic footage of a young woman in a dark denim jacket standing on a quiet rain-slicked city balcony at dusk, warm apartment glow behind her and cool blue twilight over the skyline. Natural skin texture, subtle film grain, consistent lighting and color grade. Unscored footage.
+Cinematic 50mm live-action footage with natural skin texture, subtle film grain, shallow depth of field, and consistent dusk lighting and color grade throughout. Unscored footage.
 
 [SOUNDS]:
-Quiet dusk balcony ambience with distant city traffic hum, light breeze, and soft rain dripping off the metal railing. The woman's voice is warm, relaxed, and close-mic'd. Unscored.
+Quiet dusk balcony ambience with distant city traffic hum, light breeze, and soft rain dripping off the railing. Her voice is warm, relaxed, and close-mic'd. Unscored.
 ```
 
 **Segment 1 (0.0s – 3.0s | Start keyframe @ 0s)**
 ```text
 [VISUAL]:
-She gazes out across the wet skyline as a gentle breeze lifts strands of her hair, then exhales slowly and begins turning her head toward the camera. Very slow, steady camera push-in. Unscored footage.
+Eye-level medium close-up with a very slow, steady push-in. She gazes out as a gentle breeze lifts strands of her hair, exhales slowly, and begins turning her head toward the camera. Unscored footage.
 
 [SPEECH]:
 "[sighs] I thought tonight would never slow down."

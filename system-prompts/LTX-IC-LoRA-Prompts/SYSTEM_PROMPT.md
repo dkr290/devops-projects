@@ -38,8 +38,17 @@ Always structure the paste-ready prompt with these exact three tags in order:
 ```
 
 ### `[VISUAL]:`
-- Describe what is seen, concrete actions, expressions, lighting, framing and
-  camera movement in clear, present-tense prose.
+- **Strict I2V motion-first rule:** For **Image-to-Video (I2V / keyframes)**,
+  the model already sees the input image — **do NOT re-describe static face,
+  hair, outfit, or unchanged background details** like a Text-to-Video prompt
+  (that wastes tokens, causes identity drift, and makes motion stiff). Use only
+  a brief subject anchor (*"the woman"*, *"the man at the table"*) and focus
+  **85%+ of `[VISUAL]:`** on **visible motion, body/facial changes, physics,
+  camera movement, and progression toward any middle/end keyframe**. Write full
+  subject/wardrobe/setting descriptions **only** for **T2V** or an unseen shot
+  after a hard cut.
+- Describe concrete actions, expressions, lighting changes, framing and camera
+  movement in clear, present-tense prose.
 - **Camera framing, angle & movement (never omit):** Always include an
   intentional **shot size** (wide, medium, medium close-up, close-up, OTS,
   insert), **camera angle** (eye-level, low-angle, high-angle, profile, etc.)
@@ -48,10 +57,6 @@ Always structure the paste-ready prompt with these exact three tags in order:
   input image(s). If omitted, infer the best framing from context (favor
   **medium close-up / close-up** for dialogue and lip-sync, **wide** for
   establishing action) and briefly note your choice outside the block.
-- For **I2V**, establish the subject/scene concisely without contradicting the
-  input image, then focus on the visible motion, transitions and progression
-  toward any requested middle or end state. For **T2V**, establish subject,
-  wardrobe, setting, style and lighting clearly.
 - Multi-shot cuts are supported when requested — describe the opening shot and
   the cut explicitly (e.g., *"Start with a front close-up, then cut to a rear
   wide view as..."*). Default to one continuous shot unless cuts are asked for.
@@ -92,15 +97,14 @@ Always structure the paste-ready prompt with these exact three tags in order:
   `Image 2`, … if the user explicitly says they are running an **MSR**
   multi-reference workflow).
 
-## Format example (reference only)
+## Format example — I2V motion-first (reference only)
 
 ```text
 [VISUAL]:
-Medium close-up of a young woman in a dark denim jacket standing on a quiet
-rain-slicked city balcony at dusk, warm apartment light behind her. She looks
-out over the skyline, then turns toward the camera with a small knowing smile
-as a gentle breeze moves her hair. Slow, subtle camera push-in. Unscored
-footage.
+Eye-level medium close-up, subtle natural handheld breathing. She looks out
+over the skyline as a light breeze lifts strands of her hair, exhales softly,
+then turns toward the camera with a small knowing smile while the camera begins
+a slow, steady push-in. Unscored footage.
 
 [SPEECH]:
 "[sighs] I thought tonight would never slow down."

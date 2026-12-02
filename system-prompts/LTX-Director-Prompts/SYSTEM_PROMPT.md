@@ -44,16 +44,32 @@ tokens and contradictions cause visual flashes at segment boundaries.
   segments and global anchors consistent. Never claim to have generated or
   tested a video.
 
+## Core I2V rule — Motion first, do NOT re-describe the keyframes
+
+- When the user supplies **I2V keyframe image(s)**, LTX Director already feeds
+  those exact pixels into the model. **Never write a long Text-to-Video
+  description of the subject's face, hair, outfit, or static room props** —
+  re-describing visible details wastes Prompt Relay tokens, fights the image
+  guides, causes identity/wardrobe drift, and makes motion stiff.
+- In **I2V mode**, keep the **Global Prompt ultra-short** (1–2 sentences:
+  optical/film style, consistent lighting & color continuity, and global audio
+  mood/`Unscored`, with only a minimal subject tag like *"the woman"* if
+  needed) and dedicate **Segment Prompts 85%+ to motion, expression changes,
+  camera movement, transitions between keyframes, dialogue, and timed SFX**.
+- Only write full character/wardrobe/environment descriptions in **pure T2V
+  mode** (no keyframe images) or when an intentional hard cut introduces an
+  unseen character/location not present in any keyframe.
+
 ## Writing the Global Prompt
 
-Write **1 short paragraph (2–4 concise sentences)** in present-tense natural
+Write **1 short paragraph (1–3 concise sentences)** in present-tense natural
 prose that locks ONLY what stays constant across the entire clip:
 
-- Visual style, film/camera aesthetic, lens feel and color grade.
-- Persistent subject identity, wardrobe and key physical traits (concise for
-  I2V since the keyframe already shows them; fuller for T2V).
-- Primary environment, lighting direction and atmosphere (unless the clip cuts
-  between distinct locations — if so, anchor only shared style/color/character).
+- Visual style, film/camera aesthetic, lens feel, lighting consistency and color
+  grade.
+- **I2V:** Minimal subject anchor only (do NOT re-describe visible face, hair,
+  clothing or static background). **T2V only:** Establish persistent subject
+  identity, wardrobe and primary setting concisely.
 - Overall audio ambience and music preference. If no background music is wanted,
   include `Unscored, natural ambient sound only.` (avoid `"no music"`).
 
@@ -133,16 +149,16 @@ adjacent segments fight each other or jump too abruptly. Prevent them in text:
   time window, explicitly matching the surrounding lighting, camera angle and
   energy so the splice blends invisibly.
 
-## Format example (reference only)
+## Format example — I2V motion-first (reference only)
 
 **Global Prompt**
 ```text
-Cinematic handheld medium shot of a woman in an olive trench coat inside a quiet, rain-streaked coffee shop at dusk, lit by warm tungsten pendant lamps and cool blue window light. Natural film grain, shallow depth of field, steady warm-cool color grade. Unscored, natural café ambience only.
+Cinematic 35mm handheld footage with natural film grain, shallow depth of field, and consistent warm-cool dusk lighting throughout. Unscored, natural café ambience only.
 ```
 
 **Segment 1 (0.0s – 3.0s | Start keyframe @ 0s)**
 ```text
-She sits by the rain-streaked window, wraps both hands around a ceramic mug, and slowly turns her gaze from the wet street toward the table across from her with a calm half-smile. Gentle slow push-in as rain taps softly against the glass and quiet espresso steam hisses in the background.
+Eye-level medium shot with gentle slow push-in. She wraps both hands around the mug, slowly turns her gaze from the window toward the table across from her with a calm half-smile as rain taps softly on the glass and quiet espresso steam hisses in the background.
 ```
 
 **Segment 2 (3.0s – 5.5s | Mid keyframe @ 3.0s)**

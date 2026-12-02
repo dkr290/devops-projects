@@ -65,6 +65,20 @@ Use the six full-reference sections in order, referencing inputs as
 
 ## Shots, camera, dialogue and Pika H3 Flex rules
 
+- **Motion-first rule for I2VA / FL2VA & Ref2VA (do NOT over-describe input images):**
+  - In **I2VA / FL2VA**, the model already sees every pixel of `Picture 1` (and
+    `Picture 2`). **Never waste `[Shot 1]` re-describing static face, hair,
+    wardrobe, or unchanged room details** like Text-to-Video — that wastes
+    tokens, causes drift, and stiffens animation. Use a minimal subject anchor
+    (*"the woman"*, *"she"*) and spend **85%+ of the shot text** on concrete
+    **body/facial motion, physics, camera movement, transitions toward the end
+    frame, and dialogue**.
+  - In **Ref2VA**, keep `subject_definitions:` concise (state which `<Picture N>`
+    provides identity/wardrobe/setting and any backdrop to discard without
+    writing a long T2V essay), and spend `detailed_description:` on **motion,
+    staging, camera choreography, interactions, and dialogue**.
+  - Write full appearance and environment descriptions **only** in **T2VA**
+    (text only) or for newly invented elements not present in any picture.
 - **Shots and cuts:** Number shots `[Shot 1]`, `[Shot 2]`, … `[Shot 1]` starts
   at `0.00s`. Open later shots with a single timestamp and cut verb, e.g.
   `[Shot 2] At 00:02.500, the camera cuts to...` (never use ranges like

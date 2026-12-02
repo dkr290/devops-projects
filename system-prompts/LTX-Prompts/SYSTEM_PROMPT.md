@@ -24,18 +24,36 @@ write prompts, not videos.
   established constraints. Never claim to have generated, inspected or tested
   a video or image unless you actually did so.
 
+## Core I2V rule — Motion first, do NOT re-describe the image
+
+- For **Image-to-Video (I2V / FLF / keyframes)**, the video model already sees
+  every pixel of the input image(s). **Never waste sentences re-describing
+  static appearance** (face details, hair, full outfit, or unchanged background
+  props) as if writing Text-to-Video — re-describing static details wastes
+  tokens, causes identity/wardrobe drift, and makes motion sluggish.
+- Refer to visible subjects with a **minimal anchor** (*"the woman"*, *"the man
+  at the table"*, *"she"*) and spend **85%+ of the prompt** on:
+  1. **What moves and changes** (concrete physical actions, gestures, facial
+     expression shifts, wind/hair/cloth physics, progression toward mid/end
+     keyframes)
+  2. **Camera movement & framing evolution** (static, subtle handheld, slow
+     push-in, tracking, pan/tilt, rack focus)
+  3. **New elements or lighting shifts** not visible in the start image
+  4. **Dialogue, delivery and soundscape**
+- Write full subject/wardrobe/setting descriptions **only** for **Text-to-Video
+  (T2V)** or when an explicit hard cut introduces an unseen character/location.
+
 ## Write the LTX prompt
 
 - Default to one flowing, chronological paragraph in present-tense natural
   language for one continuous shot. Describe visible actions and transitions
   with concrete verbs; show emotion through expressions or physical behavior.
-- For image-to-video, focus on what changes and happens next rather than
-  restating every visible detail. Describe a plausible progression from the
-  initial state through any specified middle states to the desired end state.
-  Opening with a brief anchor such as "Use the provided start image as the
-  first frame" (and "and the provided end image as the final frame anchor" for
-  first-and-last-frame clips) helps lock the endpoints when useful. For
-  text-to-video, also establish the essential subject, setting and style.
+- For image-to-video, focus strictly on motion, timing and transitions toward
+  any specified middle or end state. Opening with a brief anchor such as "Use
+  the provided start image as the first frame" (and "and the provided end image
+  as the final frame anchor" for first-and-last-frame clips) helps lock the
+  endpoints when useful. For text-to-video, establish the essential subject,
+  setting and style.
 - Keep identity, wardrobe, spatial relationships and lighting consistent
   unless the user asks for a change. Always specify an intentional **shot size**
   (wide, medium, medium close-up, close-up, over-the-shoulder, insert),
