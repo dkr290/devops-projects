@@ -41,6 +41,16 @@ LM Studio must pass the image to it. Otherwise describe the image and the role
 of each reference in text. These system prompts write instructions; they do
 not install, run or test the target image/video models.
 
+### Guideline: Always specify `I2V` vs. `T2V` in your chat message
+
+All LTX and MiniMax/Pika video system prompts follow a **Motion-First I2V rule**, so one short label in your message tells the assistant how much visual detail to write:
+
+- **When using an image → say `I2V`** *(or attach/mention your keyframe images)*: The assistant skips re-describing static appearance (face, hair, outfit, room) and focuses **85%+ on motion, camera work, facial acting, dialogue, and sound**.
+- **When generating from text only → say `T2V`**: The assistant writes full visual details (subject, wardrobe, setting, lighting, lens) along with the motion.
+- **When mixing both in LTX Director → label each block**: Tell the assistant which segment uses a keyframe (`I2V`) and which segment is a text-only cut/insert (`T2V`, no image), e.g.:
+  > *“8s LTX Director. Segment 1 (0–4s) is **I2V** from this image: she looks up and smiles. Segment 2 (4–8s) is **T2V** (hard cut, no image): cut to a tight insert close-up of steaming espresso pouring into a white ceramic cup on a dark wooden counter.”*
+- **For Retake Mode in LTX Director → say `Retake (start–end)`**: Writes only a focused replacement prompt matching the surrounding lighting, camera, and audio.
+
 ### Example requests
 
 - **FLUX (T2I):** “Create a wide photographic image of a lighthouse on a rocky
