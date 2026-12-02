@@ -4,61 +4,61 @@ Complete cinematography reference for **LTX Director**, **LTX-2.5**, **Pika / Mi
 
 ---
 
-## 1. Shot Sizes / Framing (How Close the Subject Is)
+## 1. Shot Sizes / Framing
 
-| Shot Size | Prompt Phrase | What It Shows | Best Use Case |
-|---|---|---|---|
-| **Extreme Wide / Establishing** | `extreme wide establishing shot` | Vast environment; subject is small in frame | Opening a location, scale, isolation, travel |
-| **Wide / Full Shot** | `wide full-body shot` | Entire character head-to-toe + surroundings | Walking, dancing, entering a room, action choreography |
-| **Cowboy / Three-Quarter** | `three-quarter shot framed from mid-thigh up` | Head to mid-thigh | Confident stance, approaching, drawing/holding an object |
-| **Medium Wide** | `medium wide shot framed from the knees up` | Knees up + clear environmental context | Walk-and-talk, two characters interacting in a space |
-| **Medium Shot (MS)** | `medium shot framed from the waist up` | Waist up | **Most versatile daily default** — dialogue + body language |
-| **Medium Close-Up (MCU)** | `medium close-up framed from the chest up` | Chest/shoulders up | **Best for talking & lip-sync** — sharp face + hand gestures |
-| **Close-Up (CU)** | `close-up on her/his face` | Head and shoulders | Strong emotion, subtle micro-expressions, whispered lines |
-| **Extreme Close-Up (ECU)** | `extreme close-up on the eyes` / `lips` | Single facial feature or tiny detail | Tension, realization, dramatic pause, eye flicker |
-| **Insert / Detail Shot** | `tight insert shot of hands pouring coffee` | Specific prop or hand action | Storytelling beats (keys, phone, weapon, ring, mug) |
-| **Two-Shot** | `medium two-shot of both characters` | Two people together in one frame | Conversations, chemistry, confrontation |
-| **Over-the-Shoulder (OTS)** | `over-the-shoulder shot past Character A's foreground shoulder onto Character B` | Speaker framed past listener's blurred shoulder | Classic cinema dialogue & reaction shots |
-| **Point-of-View (POV)** | `first-person POV shot looking down at...` | Directly through the character's eyes | Immersion, opening doors, looking at hands/objects |
+| Shot Size | Prompt Phrase | Best Use |
+|---|---|---|
+| **Extreme Wide / Establishing** | `extreme wide establishing shot` | Open a location, scale, isolation, travel |
+| **Wide / Full Body** | `wide full-body shot` | Walking, dancing, entering a room, full action |
+| **Three-Quarter / Cowboy** | `three-quarter shot from mid-thigh up` | Confident stance, approaching, holding props |
+| **Medium Wide** | `medium wide shot from the knees up` | Walk-and-talk, two people moving in a space |
+| **Medium Shot (MS)** | `medium shot from the waist up` | **Most versatile daily default** — dialogue + posture |
+| **Medium Close-Up (MCU)** | `medium close-up from the chest up` | **Best for talking & lip-sync** — crisp face + gestures |
+| **Close-Up (CU)** | `close-up on her/his face` | Strong emotion, micro-expressions, whispered lines |
+| **Extreme Close-Up (ECU)** | `extreme close-up on the eyes` / `lips` | Tension, realization, dramatic pause, eye flicker |
+| **Insert / Detail Shot** | `tight insert shot of hands pouring coffee` | Props & hand beats (keys, phone, ring, mug) |
+| **Two-Shot** | `medium two-shot of both characters` | Conversations, chemistry, confrontation |
+| **Over-the-Shoulder (OTS)** | `over-the-shoulder shot past A's shoulder onto B` | Classic cinema dialogue & reaction cuts |
+| **Point-of-View (POV)** | `first-person POV shot looking at...` | Immersion, opening doors, looking at hands/objects |
 
-> **LTX-2.5 Face-Clarity Tip:** At `1280×704`, **Medium Shot**, **Medium Close-Up**, and **Close-Up** give plenty of latent blocks for razor-sharp faces. On **Wide / Establishing** shots where faces are tiny, keep facial identity clean in the source PNG and let `LTX-2.5_V2V_TiledFusion_4K_Upscale_GGUF.json` restore fine eye detail afterward.
-
----
-
-## 2. Camera Angles & Heights (Vertical / Tilt Perspective)
-
-| Angle | Prompt Phrase | Emotional / Visual Effect | I2V Keyframe Note |
-|---|---|---|---|
-| **Eye-Level** | `eye-level camera` | Neutral, natural, relatable, human perspective | Safest default for almost any I2V still |
-| **Low-Angle** | `low-angle shot looking slightly upward` | Heroic, powerful, imposing, tall silhouette | Generate the keyframe at low angle first for best geometry |
-| **High-Angle** | `high-angle shot looking down` | Vulnerable, small, observational, reveals floor/table | Works best when the input image is already high-angle |
-| **Overhead / Bird's-Eye / Top-Down** | `top-down overhead shot looking straight down` | Graphic layout, tabletop details, dramatic reveal | Use only if the keyframe matches (or after a hard cut) |
-| **Worm's-Eye / Ground-Level** | `ground-level worm's-eye view looking steeply upward` | Extreme scale, footsteps passing lens, dramatic architecture | Great for dramatic T2V cuts or matching ground-level stills |
-| **Shoulder-Level** | `shoulder-level framing` | Intimate documentary feel, natural walk-and-talk | Pairs great with subtle handheld movement |
-| **Hip / Waist-Level** | `waist-level shot` | Dynamic action, hands/props in foreground | Good for walking/action tracking shots |
-| **Dutch / Canted Angle** | `subtle Dutch angle with a slight tilted horizon` | Unease, tension, disorientation, stylized action | Keep tilt subtle (`slight`) so backgrounds stay realistic |
-| **Profile / Side View** | `side-profile shot` | Contemplative, walking across frame, silhouettes | Great for lateral tracking shots |
-| **Three-Quarter Front** | `three-quarter front angle` | Most flattering angle for faces & dialogue | Best default for character portraits & talking shots |
-| **Rear / Follow Shot** | `rear over-the-back follow shot` | Mystery, entering a new world, walking down a corridor | Pairs cleanly with a forward tracking push |
+> **LTX-2.5 Face-Clarity Tip:** At `1280×704`, **MS**, **MCU**, and **CU** give plenty of latent blocks for razor-sharp faces. On **Wide / Establishing** shots where faces are tiny, keep facial identity clean in the source PNG and let `LTX-2.5_V2V_TiledFusion_4K_Upscale_GGUF.json` restore fine eye detail afterward.
 
 ---
 
-## 3. Camera Movements (With LTX-2.5 / LTX Director Safety Rating)
+## 2. Camera Angles & Heights
 
-| Movement | Prompt Phrase | Motion Feel | LTX-2.5 I2V / Director Rating |
-|---|---|---|---|
-| **Static / Locked-Off** | `static locked-off tripod camera` | Calm, cinematic stability; subject carries all motion | **Best / Safest** — zero camera warp, sharpest faces |
-| **Subtle Handheld** | `subtle natural handheld camera breathing` | Organic, live-action realism without chaos | **Very Safe** — great default for dialogue & realism |
-| **Slow Push-In / Dolly-In** | `slow, steady camera push-in toward the subject` | Rising intimacy, tension, emotional focus | **Very Safe** — one of LTX-2.5's strongest moves |
-| **Slow Pull-Back / Dolly-Out** | `slow, smooth dolly pull-back revealing the room` | Isolation, reveal of environment, ending a scene | **Safe** — keep pull speed gentle so new edges stay coherent |
-| **Lateral Truck / Tracking** | `smooth lateral tracking shot gliding beside the subject` | Following a walk, cinematic parallax | **Safe** — avoid fast panning across fine brick/fence textures |
-| **Slow Pan (Left / Right)** | `gentle slow pan to the right following her gaze` | Looking around a space, revealing a second character | **Safe (slow only)** — fast pans cause blur/ghosting |
-| **Slow Tilt (Up / Down)** | `slow vertical tilt up from her boots to her face` | Character reveal, looking up at a building/sky | **Safe** — works great between low and high keyframes |
-| **Gentle Arc / Partial Orbit** | `slow 45-degree smooth arc around the subject` | Hero reveal, dynamic dialogue energy | **Moderate** — stick to 30°–90° in 5–8 s; avoid full 360° spins |
-| **Crane / Jib Rise or Drop** | `smooth slow crane rise pulling slightly up and back` | Grand finale, transitioning from subject to skyline | **Moderate** — best in 8–10 s clips or with matching end frame |
-| **Rack Focus / Focus Pull** | `shallow focus gently racking from foreground mug to her eyes` | Directs viewer attention cleanly without moving camera | **Safe** — subtle and very cinematic |
-| **Follow / Steadicam Lead** | `smooth steadicam leading ahead as he walks toward camera` | Walk-and-talk momentum, polished film look | **Safe** — keep walking speed natural |
-| **Whip Pan / Snap Zoom** | `fast whip pan cut to...` / `abrupt crash zoom` | Stylized comedy/action transition | **Hard Cut Only** — only use at a segment cut (`epsilon = 0.001`) |
+| Angle | Prompt Phrase | Visual Effect & I2V Note |
+|---|---|---|
+| **Eye-Level** | `eye-level camera` | Natural, relatable; safest default for any I2V still |
+| **Low-Angle** | `low-angle shot looking slightly upward` | Heroic, imposing; best when keyframe is also low-angle |
+| **High-Angle** | `high-angle shot looking down` | Vulnerable, observational; reveals floor/tabletop |
+| **Overhead / Top-Down** | `top-down overhead shot looking straight down` | Graphic layout, tabletop details; match keyframe or cut |
+| **Worm's-Eye / Ground** | `ground-level worm's-eye view looking upward` | Dramatic scale, footsteps passing lens, tall buildings |
+| **Shoulder-Level** | `shoulder-level framing` | Intimate documentary feel; pairs with subtle handheld |
+| **Waist / Hip-Level** | `waist-level shot` | Dynamic action, foreground props & walking |
+| **Dutch / Canted Angle** | `subtle Dutch angle with slight tilted horizon` | Unease, tension; keep tilt subtle so geometry holds |
+| **Side Profile** | `side-profile shot` | Contemplative, silhouettes, lateral tracking shots |
+| **Three-Quarter Front** | `three-quarter front angle` | Most flattering face angle for portraits & dialogue |
+| **Rear Follow** | `rear over-the-back follow shot` | Mystery, entering a space; pairs with forward push |
+
+---
+
+## 3. Camera Movements (With LTX-2.5 Safety Rating)
+
+| Movement | Prompt Phrase | LTX-2.5 I2V / Director Rating |
+|---|---|---|
+| **Static / Locked-Off** | `static locked-off tripod camera` | **Safest** — zero camera warp, sharpest faces |
+| **Subtle Handheld** | `subtle natural handheld camera breathing` | **Very Safe** — organic live-action realism |
+| **Slow Push-In / Dolly-In** | `slow, steady camera push-in toward subject` | **Very Safe** — rising intimacy & focus |
+| **Slow Pull-Back / Dolly-Out** | `slow, smooth dolly pull-back revealing room` | **Safe** — keep pull gentle so new edges stay clean |
+| **Lateral Tracking** | `smooth lateral tracking gliding beside subject` | **Safe** — avoid fast pans across fine fences/bricks |
+| **Slow Pan (Left / Right)** | `gentle slow pan right following her gaze` | **Safe (slow)** — fast pans cause blur/ghosting |
+| **Slow Tilt (Up / Down)** | `slow tilt up from boots to face` | **Safe** — great between low and high keyframes |
+| **Partial Arc / Orbit** | `slow 45-degree smooth arc around subject` | **Moderate** — stick to 30°–90° in 5–8 s (no 360°) |
+| **Crane / Jib Rise** | `slow crane rise pulling up and back` | **Moderate** — best in 8–10 s or with matching end frame |
+| **Rack Focus** | `shallow focus racking from foreground to eyes` | **Safe** — cinematic attention shift, zero warp |
+| **Steadicam Lead** | `smooth steadicam leading ahead as he walks` | **Safe** — natural walk-and-talk momentum |
+| **Whip Pan / Crash Zoom** | `fast whip pan cut to...` / `abrupt crash zoom` | **Hard Cut Only** — use only at segment cut (`epsilon = 0.001`) |
 
 ---
 

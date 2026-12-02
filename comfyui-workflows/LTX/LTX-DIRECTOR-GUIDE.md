@@ -46,25 +46,26 @@ LTX-2.5 requires **`8n + 1`** frames at **24 fps** and dimensions divisible by *
 
 > Always enter the **FINAL target size** in `custom_width` / `custom_height` inside **LTX Director** (keep `divisible_by = 64`). Everything else scales automatically when you flip `RUN STAGE 2?`.
 
-| Preset | Input Image Size (PNG) | Type in Director (`custom_width × custom_height`) | 2-Stage ON (Auto Stage 1 → Final) | 1-Stage OFF (Fast Draft — type this in Director) | Notes |
-|---|---|---|---|---|---|
-| **16:9 Fast (Default)** | **`1280×704`** *(or `1344×768`)* | **`1280×704`** | `640×352` → **`1280×704`** | `896×512` or `1280×704` | **Best speed/quality balance** for AI movies; upscale to 4K later |
-| **16:9 Wide HQ** | `1344×768` | **`1536×896`** | `768×448` → **`1536×896`** | `768×448` or `896×512` | Sharper direct renders on 3090 |
-| **16:9 Full HD** | `1344×768` *(or `1920×1088`)* | **`1920×1088`** | `960×544` → **`1920×1088`** | Avoid 1-stage @ 1080p | Slower; best for 5–8 s hero shots |
-| **9:16 Vertical (Fast)** | **`704×1280`** *(or `768×1344`)* | **`704×1280`** | `352×640` → **`704×1280`** | `448×768` or `512×896` | Fast Shorts / Reels |
-| **9:16 Vertical (HQ)** | `768×1344` | **`896×1536`** | `448×768` → **`896×1536`** | `448×768` or `512×896` | Sharper direct vertical renders |
-| **1:1 Square** | **`1024×1024`** | **`1024×1024`** | `512×512` → **`1024×1024`** | `512×512` or `768×768` | Classic square |
-| **21:9 CinemaScope** | **`1536×640`** | **`1536×640`** | `768×320` → **`1536×640`** | `1024×448` | Cinematic ultrawide (~2.4:1) |
+| Preset | Input PNG | Type in Director | Auto 2-Stage (ON) | 1-Stage Draft / Notes |
+|---|---|---|---|---|
+| **16:9 Fast (Default)** | **`1280×704`** *(or `1344×768`)* | **`1280×704`** | `640×352` → **`1280×704`** | `896×512` draft; **best movie default**, upscale to 4K later |
+| **16:9 Universal 1 MP** | **`1344×768`** | **`1344×768`** | `672×384` → **`1344×768`** | Zero-resize match for FLUX, Qwen, Pika H3 & LTX |
+| **16:9 Wide HQ** | `1344×768` | **`1536×896`** | `768×448` → **`1536×896`** | `768×448` draft; sharper direct renders on 3090 |
+| **16:9 Full HD** | `1344×768` *(or `1920×1088`)* | **`1920×1088`** | `960×544` → **`1920×1088`** | 2-Stage ON only; slower, best for 5–8 s hero shots |
+| **9:16 Vertical (Fast)** | **`704×1280`** *(or `768×1344`)* | **`704×1280`** | `352×640` → **`704×1280`** | `512×896` draft; fast Shorts / Reels |
+| **9:16 Vertical (HQ)** | `768×1344` | **`896×1536`** | `448×768` → **`896×1536`** | `448×768` draft; sharper direct vertical renders |
+| **1:1 Square** | **`1024×1024`** | **`1024×1024`** | `512×512` → **`1024×1024`** | `512×512` or `768×768` draft |
+| **21:9 CinemaScope** | **`1536×640`** | **`1536×640`** | `768×320` → **`1536×640`** | `1024×448` draft; ultrawide (~2.4:1) |
 
 ### Single-Pass Duration Limits (`Q6_K` @ `1280×704` 2-Stage)
 
-| Clip Length | Frames (`8n+1`) | Ideal Images / Clip | RTX 3090 Verdict |
+| Clip Length | Frames (`8n+1`) | Ideal Images | RTX 3090 Verdict |
 |---|---:|---|---|
 | **5–6 s** | 121–145 | 1–2 images | Very fast & rock-solid |
 | **8 s** | 193 | **2–3 images** | **Sweet spot** — best motion, audio, and speed |
 | **10 s** | 241 | **3–4 images** | Comfortable max at `1280×704` 2-stage with `Q6_K` |
-| **12–15 s** | 289–361 | 4–5 images | Tight on 24 GB — requires `UD-Q4_K_XL` or lower res (`960×544` / 1-stage) |
-| **30 s (1 pass)** | 721 | — | **Do NOT run in 1 pass** — self-attention is ~13× heavier than 8 s (OOM/crawl + drift). Use Section 5 below instead! |
+| **12–15 s** | 289–361 | 4–5 images | Tight — needs `UD-Q4_K_XL` or lower res (`960×544`) |
+| **30 s (1 pass)** | 721 | — | **Avoid 1 pass** (~13× heavier than 8 s → OOM/drift). Use Section 5! |
 
 ---
 
@@ -72,20 +73,20 @@ LTX-2.5 requires **`8n + 1`** frames at **24 fps** and dimensions divisible by *
 
 If you see flashes, brightness pops, temporal seams, or abrupt snaps between scenes/keyframes, check and tune these parameters in order:
 
-| Parameter | Where to Find It | Default Here | What to Tweak & Why |
-|---|---|---|---|
-| **`epsilon`** | `LTXDirector` node | **`0.4`** | Controls Prompt Relay boundary sharpness (`sigma = 1/ln(1/epsilon)`). Use **`0.35–0.65`** for smooth continuous scenes without boundary flashes. Use **`0.001`** *only* for intentional hard jump-cuts. |
-| **Keyframe `guide_strength`** | Per image block on Director timeline | `1.0` (UI default) | Keep **Start = `0.85–1.0`**, lower **Middle / End keyframes to `0.6–0.8`**. Strength `1.0` on mid/end frames forces LTX to snap violently for 2–4 frames if framing/lighting differs slightly. |
-| **Keyframe Spacing & End Pin** | Director timeline | — | Leave at least **1.5–2.5 s** (`36–60` frames) between image anchors (LTX temporal VAE stride = 8 frames). Always right-click the final image block → **Pin as End Frame**. |
-| **Samplers (`KSamplerSelect`)** | Nodes 16 (S1) & 25 (S2) | **`euler`** (both) | Deterministic **`euler`** produces the least flicker across segments. Avoid `euler_ancestral` for multi-segment timelines; optionally test `res_2s` or `euler_cfg_pp`. |
-| **Stage 1 Denoise / Sigmas** | `ManualSigmas` (Node 17) | `1.0, ..., 0.0` (8 steps, full denoise `1.0`) | Keep Stage 1 at full denoise (`1.0` start). To diagnose a flash, flip **`RUN STAGE 2? = OFF`** first to see if the flash originates in Stage 1 or Stage 2. |
-| **Stage 2 Refine Sigmas / Denoise** | `ManualSigmas` (Node 26) | `0.909375, 0.725, 0.421875, 0.0` (3 steps) | Official LTX-2.5 refine starts high (`0.909`). If Stage 1 looks clean but Stage 2 causes a flash or color shift, lower the refine denoise: try **`0.725, 0.421875, 0.2, 0.0`**, or **`0.55, 0.35, 0.15, 0.0`**, or swap to `BasicScheduler` (`linear_quadratic`, `4` steps, `denoise = 0.42`). |
-| **`VAEDecodeTiled` `temporal_overlap` & `temporal_size`** | `VAEDecodeTiled` (Node 32) | `tile=512, overlap=64, temporal_size=64, temporal_overlap=16` | Raising **`temporal_overlap` from `8` → `16`** hides temporal decode seams around frames 64 / 128. On 24 GB at `1280×704`, you can also try **`temporal_size = 96, temporal_overlap = 16`** (or `128` on 5 s clips) to eliminate mid-clip tile seams. If OOM, lower `tile_size` (`512` → `384` → `256`) first. |
-| **`img_compression`** | `LTXDirector` node | **`18`** | Keep **`18–25`** (matches LTX's video VAE distribution). Setting `0` on razor-sharp AI stills often makes anchor frames pop brighter/sharper than neighboring frames. |
-| **`image_attention_strength`** | Both `LTXDirectorGuide` nodes | `1.0` | Only applies when an **IC-LoRA** is active in `ic_lora_name`. Lower to `0.6–0.85` if an IC-LoRA and keyframes fight each other. |
-| **`use_tiled_encode`** | Both `LTXDirectorGuide` nodes | `false` | Turn **`true`** (`tile_size = 256, overlap = 64`) if you hit VRAM spikes while encoding multiple high-res keyframes or video segments. |
-| **`LTXDirectorCropGuides`** | Nodes 20 & 29 | Active (both stages) | **Never bypass or remove** — skipping it causes severe color drift and flashing on the last frames. |
-| **Prompt Consistency** | Global + Segment Prompts | — | Never put timed actions/dialogue in Global Prompt, and never contradict lighting/wardrobe between adjacent Segment Prompts (use the dedicated system prompts in Section 7). |
+| Parameter & Location | Default | What to Tweak & Why |
+|---|---|---|
+| **`epsilon`** (`LTXDirector`) | **`0.4`** | Prompt Relay softness. **`0.35–0.65`** = smooth continuous scenes without boundary flashes; **`0.001`** = hard jump-cuts only. |
+| **Keyframe `guide_strength`** (timeline block) | `1.0` (UI) | Keep **Start = `0.85–1.0`**, lower **Middle / End to `0.6–0.8`** so LTX eases in instead of snapping hard for 2–4 frames. |
+| **Keyframe Spacing & End Pin** (timeline) | — | Keep **≥ 1.5–2.5 s** (`36–60` f) between images (8-frame VAE stride). Always right-click last image → **Pin as End Frame**. |
+| **Samplers** (`KSamplerSelect`, Nodes 16 & 25) | **`euler`** (both) | Deterministic **`euler`** = least flicker. Avoid `euler_ancestral` on multi-segment timelines; optionally test `res_2s` or `euler_cfg_pp`. |
+| **Stage 1 Denoise / Sigmas** (`ManualSigmas`, Node 17) | `1.0 → 0.0` (8 steps) | Keep Stage 1 full denoise (`1.0`). Flip **`RUN STAGE 2? = OFF`** first to verify whether a flash starts in Stage 1 or Stage 2. |
+| **Stage 2 Refine Sigmas** (`ManualSigmas`, Node 26) | `0.909375, 0.725, 0.421875, 0.0` | If Stage 1 is clean but Stage 2 flashes/shifts color, try gentler sigmas: **`0.725, 0.421875, 0.2, 0.0`** or **`0.55, 0.35, 0.15, 0.0`**, or `BasicScheduler` (`linear_quadratic`, `4` steps, `denoise = 0.42`). |
+| **`VAEDecodeTiled` `temporal_overlap`** (Node 32) | `tile=512, overlap=64, t_size=64, t_overlap=16` | Raising **`temporal_overlap` `8` → `16`** hides decode seams around frame 64/128. Also try **`temporal_size = 96, temporal_overlap = 16`** on 24 GB. If OOM, lower `tile_size` (`512 → 384 → 256`). |
+| **`img_compression`** (`LTXDirector`) | **`18`** | Keep **`12–25`** (`12–18` for small faces). Setting `0` on sharp AI stills often makes anchor frames flash brighter. |
+| **`image_attention_strength`** (`LTXDirectorGuide`) | `1.0` | Applies only when an **IC-LoRA** is selected in `ic_lora_name`. Lower to `0.6–0.85` if IC-LoRA and keyframes fight. |
+| **`use_tiled_encode`** (`LTXDirectorGuide`) | `false` | Set **`true`** (`tile=256, overlap=64`) if encoding multiple keyframes or video clips spikes VRAM. |
+| **`LTXDirectorCropGuides`** (Nodes 20 & 29) | Active | **Never bypass or remove** — skipping it causes severe end-of-clip flashes and color drift. |
+| **Prompt Continuity** (Global + Segments) | — | Keep persistent look in **Global Prompt** and timed actions/dialogue in **Segment Prompts** (see Section 7). |
 
 ---
 
